@@ -51,7 +51,14 @@ int main(void)
     //Loop BINGO balls until winner declared
     //generate a menu of player options; if the entry is not a number, generate menu again
     
-    menu();
+    menu();  //generate a menu of player options; if the entry is not a number, generate menu again
+
+    randomShuffle();
+
+
+    //*** IM LOST HAAAALP  */
+
+    
 
 
    return 0;

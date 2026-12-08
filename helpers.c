@@ -74,8 +74,9 @@ void printCard(const Card *card)
     printf(card[i].name); 
     printf(card);
     }
-//Quits the program
-//WRITTEN WITHOUT AI
-void quit(void){
-    exit(0);
-}
+
+Card new_card(void);
+
+int drawNumber(int pool[], int index);
+void markCard(Card *card, int number);
+void printCard(const Card *card);
