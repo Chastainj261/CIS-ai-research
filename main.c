@@ -4,6 +4,7 @@
 #include <string.h>
 #include <time.h>
 
+
 void readLine(char *buffer, size_t size)
 {
     if (fgets(buffer, (int)size, stdin) != NULL) {
@@ -106,3 +107,6 @@ int main(void)
     menu();
     return 0;
 }
+
+
+
