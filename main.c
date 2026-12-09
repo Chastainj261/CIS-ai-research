@@ -1,6 +1,8 @@
 #include "helpers.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 void readLine(char *buffer, size_t size)
 {
@@ -11,55 +13,96 @@ void readLine(char *buffer, size_t size)
         }
     }
 }
-//WRITTEN WITHOUT AI -- MENU LOOP
- int menu(void){ //Generates the user menu
-    printf("Welcome to BINGO!\n Make your selection below:\n");
-    printf("  1 - Start a Game\n");
-    printf("  2 - See Player History\n");
-    printf("  3 - Quit Game\n");
-    
-    int menuVal;
-    char name;
-    scanf("%d", &menuVal);
+static void playGame(Player *player)
+{
+    int balls[75];
+    for (int i = 0; i < 75; i++) {
+        balls[i] = i + 1;
+    }
+    randomShuffle(balls, 75);
 
-        if(menuVal == 1){ //SWITCH STATEMENT 
+    printf("Starting the draw for %s.\n", player->name);
+    for (int i = 0; i < 75; i++) {
+        int ball = drawNumber(balls, i);
+        char letter = ball <= 15 ? 'B' : ball <= 30 ? 'I' :
+                      ball <= 45 ? 'N' : ball <= 60 ? 'G' : 'O';
+
+        printf("\nBall %d: %c-%02d\n", i + 1, letter, ball);
+        markCard(&player->card, ball);
+        printCard(&player->card);
+
+        if (checkWin(&player->card)) {
+            player->wins++;
+            if (recordPlayerWin(player->name, &player->wins)) {
+                printf("BINGO! %s wins after %d balls. Total wins: %d.\n",
+                       player->name, i + 1, player->wins);
+            } else {
+                printf("BINGO! %s wins after %d balls, but the win could not be saved.\n",
+                       player->name, i + 1);
+            }
+            return;
+        }
+    }
+
+    printf("All balls were called without a winning line.\n");
+}
+
+int menu(void)
+{
+    int menuVal;
+    char name[16];
+
+    for (;;) {
+        printf("Welcome to BINGO!\n Make your selection below:\n");
+        printf("  1 - Start a Game\n");
+        printf("  2 - See Player History\n");
+        printf("  3 - Quit Game\n");
+
+        if (scanf("%d", &menuVal) != 1) {
+            int character;
+            while ((character = getchar()) != '\n' && character != EOF) {
+            }
+            printf("Invalid selection. Choose 1, 2, or 3.\n\n");
+            continue;
+        }
+
+        if (menuVal == 1) {
             printf("Enter Player's Name: ");
-            scanf(" %c", &name);
-            Player(name); //Create new Player  **** STILL NEED TO VERIFY & LINK TO A CARD?
-        }
-            else if (menuVal == 2){
-            printf("PLAYER HISTORY GOES HERE\n");  //REPLACE WITH HISTORY PRINT FUNCTION
+            if (scanf(" %15s", name) != 1) {
+                return -1;
+            }
+
+            int character = getchar();
+            if (character != '\n' && character != EOF) {
+                while (character != '\n' && character != EOF) {
+                    character = getchar();
                 }
-            else if (menuVal == 3){
-             return -1; //QUIT GAME FUNCTION 
-             }
-            else {
-                printf("Invalid Selection. Select a menu option\n"); //if option is not valid, reprint menu
-                printf("\n"); //Empty space
-                menu(); //reprint menu RECALLS THE IF statement if invalid entry
+                printf("Name must be 15 characters or fewer. Try again.\n\n");
+                continue;
+            }
+
+            Player player = {
+                .name = name,
+                .card = new_card(),
+                .wins = 0,
+                .next = NULL
+            };
+            printf("Player %s's card:\n", player.name);
+            printCard(&player.card);
+            playGame(&player);
+        } else if (menuVal == 2) {
+            printPlayerHistory();
+        } else if (menuVal == 3) {
+            return -1;
+        } else {
+            printf("Invalid selection. Choose 1, 2, or 3.\n\n");
         }
-       return 0;
+    }
 }
 
 int main(void)
 {
-    //generate a menu of player options; if the entry is not a number, generate menu again
-    //print player card
-    //randomly shuffle BINGO balls
-    //call BINGO ball
-    //Find matching value on BINGO card
-    //Loop BINGO balls until winner declared
-    //generate a menu of player options; if the entry is not a number, generate menu again
-    
-    menu();  //generate a menu of player options; if the entry is not a number, generate menu again
-
-    randomShuffle();
-
-
-    //*** IM LOST HAAAALP  */
-
-    
-
-
-   return 0;
+    srand((unsigned int)time(NULL));
+    menu();
+    return 0;
 }

@@ -2,16 +2,16 @@
    * Identify a problem that will be solved by your program?
         My program will solve bordom. 
    * What will someone use your program to do?
-        My program will be a BINGO game program, starting with a basic "menu" of options, designed to allow a user to select number of users or play against the computer, generate a BINGO card for each user with random numerical values on it based on real BINGO letter/number values. It will randomly select values from the array of "BINGO BALLS", iterate through the 2-D array (array of array) to find if the value is on the card or not and change the value to X if it is. Once there are 5 values in a row, it will establish a winner.  
+        My program will be a BINGO game program, starting with a basic "menu" of options, designed to allow a user to play against the computer, generate a BINGO card for each user with random numerical values on it based on real BINGO letter/number values. It will randomly select values from the array of "BINGO BALLS", iterate through the 2-D array (array of array) to find if the value is on the card or not and change the value to X if it is. Once there are 5 values in a row, it will establish a winner.  
    * How does your program solve this problem?
         It is a game and entertaining, even if passive. 
 2. Input, Output, and Memory Management
    * What input(s) will a user need to provide?
-        The user will input how many players and player names. If 1 player, the player will automatically play against the computer. The user will enter the name of each player. The computer's name will be randomly selected from an array of options. 
+        The user will input the player's name. The computer's name will be randomly selected from an array of options. 
    * What output is the program expected to generate?
-        The output will ask for number of players, player names, output a BINGO game card for each user, call out each of the BINGO balls randomly selected, mark winning squares and establish a winner. 
+        The output will be a BINGO game card for each user, call out each of the BINGO balls randomly selected, mark winning squares and establish a winner. 
    * What variables will your program need to define?
-        Number of players, player names, BINGO ball values, boolean MARKED, list of numbers called, values on the cards. 
+        player names, BINGO ball values, boolean MARKED, list of numbers called, values on the cards. 
    * Identify which of your program's data will live on the stack and which data will live on the heap? Explain why.
         The 5x5 card, the fixed pool of BINGO numbers, and the boolean MARKED variable reside on the stack since they are small and known at compile. The array of players, the card object created, the list of numbers called, are all on the heap since they are established at runtime and have an unknown size. 
    * Estimate how many bytes your program will need to hold 10 records and 1,000 records. Show the arithmetic you used. You will check this estimate against the real numbers in Part 2.
@@ -33,7 +33,7 @@
    * Mark which function changes a value through a pointer, which function searches or sorts your records and which function you will write yourself without AI.
         -- The card spot values (void markCard) will change with a pointer
         -- void randomShuffle(int pool[], int n) will shuffle and sort the BINGO ball values.
-        --  I plan to write the markCard function and/or printCard functions myself, challenging myself without overcommitting more than I have to...
+        --  I plan to write the  printCard functions myself, challenging myself without overcommitting more than I have to...
 
 4. Data Structures
    * Define a simple struct to use in your program.
@@ -68,7 +68,7 @@
         | 2 | Boundry value | Menu `1`, name over 15 characters  | name will either truncate or error/alert | limits the size of the file |
         | 3 | Invalid input | Menu option selection, enter random/invalid characters | Prompt "Invalid Choice, enter 1-5"| validation ensures proper data entry and   reduce compiling issues|
         | 4 | Empty List| Menu option with no data yet (ie. past player scores)| Prompt "No Players Yet"| if this is not caught, and a prompt returned, it can create an error and/or confuse the user.|
-        | 5 | Array Growth | Add 5 Players| All 5 Players are listed with names and player cards| ensures records are preserved and kept in order|
+        | 5 | Array Growth | Add 5 Players| All 5 Players are listed with names and player cards| ensures records are preserved and kept in order| *** THIS WAS ELIMINATED ONCE THE GAME BECAME A 1 PLAYER GAME 
         | 6 | Save and Reload  | Play a few rounds and save game to data file.| After restart, player data and stats appear after menu selection| verifies that save and load are functioning.|
 
 7. Research Plan - Write a 250 words describing your strategy for using AI to help you to write the code for this project.
@@ -80,8 +80,18 @@
 
         2. In helpers.h. define a Card struct with a 5x5 int numbers array and a Player struct with a heap-allocated name, a players Card, a wins count and a next pointer. 
 
-        3. Generate a starting menu on main.c for the user to select an option. It should include the following: 1 - Start Game, 2 - Player History, 3 - Search By Name, 4 - Play New Round, 5 Save & Quit. If user enters 1, ask how many players. If 1 user will enter their name and play against the computer. If >1 then user will be prompted for other user's names. 
+        3. Generate a starting menu on main.c for the user to select an option. It should include the following: 1 - Start Game, 2 - Player History, 3 Save & Quit. (Edited to only require one player)
 
         4. Write a 'checkWin' function that runs after the cards are checked for a ball match. It should check all 5 columns and rows. Treat the center as a FREE space. If there are 5 X in a row, in a column, or make an X, return "winner".
 
         5. When game is over,save game stats to the data file. reload the menu to start over. If user selects Save & Quit. exit the game. 
+
+######################################
+           | # | Case type | Input I will type | Expected output | Why it matters | RESULTS|
+        |---|-----------|-------------------|-----------------|----------------|
+        | 1 | Normal    | Menu `1`, name `Jackie` | "Player added." | Confirms the add path works. | PASS
+        | 2 | Boundry value | Menu `1`, name over 15 characters  | name will either truncate or error/alert | limits the size of the file |
+        | 3 | Invalid input | Menu option selection, enter random/invalid characters | Prompt "Invalid Choice, enter 1-5"| validation ensures proper data entry and   reduce compiling issues| PASS
+        | 4 | Empty List| Menu option with no data yet (ie. past player scores)| Prompt "No Players Yet"| if this is not caught, and a prompt returned, it can create an error and/or confuse the user.| PASS
+        | 5 | Array Growth | Add 5 Players| All 5 Players are listed with names and player cards| ensures records are preserved and kept in order| *** THIS WAS ELIMINATED ONCE THE GAME BECAME A 1 PLAYER GAME 
+        | 6 | Save and Reload  | Play a few rounds and save game to data file.| After restart, player data and stats appear after menu selection| verifies that save and load are functioning.| PASS

@@ -19,7 +19,9 @@ Card new_card(void);
 void randomShuffle(int pool[], int n);
 int drawNumber(int pool[], int index);
 void markCard(Card *card, int number);
+bool checkWin(const Card *card);
 void printCard(const Card *card);
-int checkWin(const Card *card);
+bool recordPlayerWin(const char *name, int *totalWins);
+void printPlayerHistory(void);
 
 #endif
